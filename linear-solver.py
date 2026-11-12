@@ -1,0 +1,33 @@
+import numpy as np
+
+
+def selesaikan_spl(A: np.ndarray, B: np.ndarray) -> np.ndarray:
+    """Selesaikan A @ X = B; error jika tidak ada solusi unik."""
+    A = np.asarray(A, dtype=float)
+    B = np.asarray(B, dtype=float)
+
+    if A.ndim != 2 or A.shape[0] != A.shape[1] or A.shape[0] != B.shape[0]:
+        raise ValueError("A harus persegi dan ukurannya cocok dengan B.")
+    if np.linalg.matrix_rank(A) < A.shape[0]:
+        raise np.linalg.LinAlgError("Matriks singular: tidak ada solusi unik.")
+
+    X = np.linalg.solve(A, B)
+    assert np.allclose(A @ X, B), "Verifikasi gagal."
+    return X
+
+
+def main():
+    A = [[2, 1, -1],
+         [-3, -1, 2],
+         [-2, 1, 2]]
+    B = [8, -11, -3]
+
+    try:
+        x, y, z = selesaikan_spl(A, B)
+        print(f"Hasil: x = {x:.2f}, y = {y:.2f}, z = {z:.2f}")
+    except np.linalg.LinAlgError as e:
+        print(e)
+
+
+if __name__ == "__main__":
+    main()
